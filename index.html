@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090b">
-<title>Nimba Buzz — Studio vidéo IA gratuit</title>
+<title>Nimba Buzz — retouche réelle par IA, gratuite</title>
 <style>
 :root{--bg:#06090b;--card:#10161b;--line:#1e2a33;--neon:#b6ff3b;--txt:#eef4ef;--muted:#8fa0a8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -30,16 +30,11 @@ h1{font-size:20px;margin:0;letter-spacing:.3px}
 .btn.primary{background:var(--neon);color:#071007}
 .btn.ghost{background:#18222a;color:var(--txt);border:1px solid var(--line)}
 .btn:disabled{opacity:.45}
-textarea,input[type=text]{width:100%;background:#0a1116;border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:12px;font-size:15px;font-family:inherit;resize:vertical}
-textarea:focus,input[type=text]:focus{outline:1px solid var(--neon);border-color:var(--neon)}
+textarea,input[type=text],input[type=password]{width:100%;background:#0a1116;border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:12px;font-size:15px;font-family:inherit;resize:vertical}
+textarea:focus,input[type=text]:focus,input[type=password]:focus{outline:1px solid var(--neon);border-color:var(--neon)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{background:#16211c;border:1px solid #2b4433;color:#d6ffb0;border-radius:999px;padding:8px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
 .chip:active{transform:scale(.97)}
-.engine{display:flex;gap:10px;margin-top:12px}
-.eng{flex:1;border:1.5px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;font-size:12px;color:var(--muted);line-height:1.35}
-.eng input{display:none}
-.eng b{display:block;font-size:14px;margin-bottom:4px;color:var(--txt)}
-.eng.sel{border-color:var(--neon);background:rgba(182,255,59,.08);color:#c9d6d2}
 .progress{height:8px;background:#18222a;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ccf4e,#b6ff3b);transition:width .3s}
 .status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;word-break:break-word}
@@ -54,6 +49,9 @@ details summary{cursor:pointer;color:var(--neon);font-weight:700;font-size:13.5p
 .guide code{background:#0a1116;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12px;color:#d6ffb0}
 .row{display:flex;gap:10px;margin-top:10px}
 .row>*{flex:1}
+.real{background:rgba(182,255,59,.08);border:1px solid rgba(182,255,59,.3);border-radius:14px;padding:10px 12px;font-size:12.5px;color:#d6ffb0;margin-top:10px}
+.foot{text-align:center;margin-top:18px}
+.sig{font-weight:900;letter-spacing:.6px;color:var(--neon);font-size:15px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -63,14 +61,14 @@ details summary{cursor:pointer;color:var(--neon);font-weight:700;font-size:13.5p
   <div class="logo">NB</div>
   <div>
     <h1>NIMBA BUZZ</h1>
-    <div class="sub">Studio vidéo IA · sans compte · sans clé · sans payer</div>
+    <div class="sub">Retouche réelle par IA · sans compte · sans clé · sans payer</div>
   </div>
   <div class="badge">100 % GRATUIT</div>
 </header>
 
 <div class="hero">
-  <h2>Transforme ta vidéo en <span>vie de rêve</span> — et montre l’avant / après. 🏎️🏡</h2>
-  <p>Le principe du Reel « Buzzy + Claude + Seedance » — revisité ici avec des moteurs IA gratuits. Filme-toi, décris la transformation, l’app fabrique ton Reel vertical.</p>
+  <h2>Transforme <span>ta vraie photo</span> en vie de rêve — sans changer ton visage. 🏎️🏡</h2>
+  <p>Version réelle : ton image de départ est réellement retravaillée par l’IA (tenue, décor, voitures), puis l’app fabrique ton Reel avant / après vertical. Plus d’image inventée.</p>
 </div>
 
 <section class="card" id="card1">
@@ -86,13 +84,13 @@ details summary{cursor:pointer;color:var(--neon);font-weight:700;font-size:13.5p
     <button id="captureBtn" class="btn ghost" style="margin-top:10px">📌 Capturer cette image</button>
   </div>
   <div id="frameArea" style="display:none;margin-top:12px">
-    <div class="small" style="margin-bottom:6px">Ton image de départ :</div>
+    <div class="small" style="margin-bottom:6px">Ton image de départ (c’est ELLE qui sera retravaillée, jamais remplacée) :</div>
     <img id="frameImg" class="thumb" alt="Image de départ">
   </div>
 </section>
 
 <section class="card" id="card2">
-  <div class="step"><span class="num">2</span> Décris ta transformation</div>
+  <div class="step"><span class="num">2</span> Décris ce qui change</div>
   <textarea id="promptInput" rows="4" placeholder="Ex. : Remplace mon hoodie par un costume noir, ajoute une Lamborghini blanche derrière moi et change le jardin en villa de luxe…"></textarea>
   <div class="chips" id="chips">
     <button class="chip" type="button" data-p="Remplace mon hoodie par un costume noir, transforme la veste dans mes bras en une jolie fille en robe de soirée, ajoute une Lamborghini blanche et une Ferrari rouge derrière moi, et change le jardin en villa de luxe.">💎 Le reel</button>
@@ -101,31 +99,29 @@ details summary{cursor:pointer;color:var(--neon);font-weight:700;font-size:13.5p
     <button class="chip" type="button" data-p="Mets-moi en costume élégant à côté d un jet privé sur le tarmac, hôtesse à la porte, tapis rouge, ciel doré.">✈️ Jet privé</button>
     <button class="chip" type="button" data-p="Mets-moi en manteau noir élégant devant la tour Eiffel à Paris, une Bentley noire derrière moi, lumières du soir.">🗼 Paris</button>
   </div>
-  <div id="selfWrap" style="margin-top:10px">
-    <label class="small" for="selfDesc">Te décrire en quelques mots (utile en mode Rapide) :</label>
-    <input id="selfDesc" type="text" placeholder="ex. jeune homme noir, cheveux courts, barbe, t-shirt noir" style="margin-top:6px">
-  </div>
-  <div class="engine">
-    <label class="eng sel" id="engFast"><input type="radio" name="engine" value="fast" checked><b>⚡ Rapide</b>Recrée la scène à partir de ton texte. 15–40 s. Visage approximatif.</label>
-    <label class="eng" id="engPhoto"><input type="radio" name="engine" value="photo"><b>🧬 Ma photo</b>Retouche ta vraie image. Gratuit, file d’attente 1–20 min, 384×704.</label>
-  </div>
-  <details>
-    <summary>Réglage du mode « Ma photo »</summary>
+  <div class="real">🧬 Moteur « Ma photo » uniquement : l’IA part de TON image (même personne, même pose, même cadrage) et change la tenue, le décor et les objets.</div>
+  <div style="margin-top:12px">
     <label class="small">Fidélité à ta photo : <b id="dnVal">0.62</b></label>
     <input id="denoise" type="range" min="0.45" max="0.8" step="0.01" value="0.62" style="width:100%;accent-color:#b6ff3b">
-    <div class="small">Plus bas = garde plus ton image d’origine. Plus haut = transforme plus fort.</div>
+    <div class="small">Plus bas = garde plus ton image d’origine. Plus haut = transforme plus fort (0,55 à 0,70 conseillé).</div>
+  </div>
+  <details>
+    <summary>Réglage avancé — clé gratuite AI Horde (optionnel)</summary>
+    <div class="small">Sans clé : 384×704 maximum et file d’attente partagée. Avec une clé gratuite (compte sur aihorde.net), tu passes prioritaire et l’image sort plus grande.</div>
+    <input id="hordeKey" type="text" placeholder="Ta clé AI Horde (facultatif)" autocomplete="off" spellcheck="false" style="margin-top:6px">
   </details>
 </section>
 
 <section class="card" id="card3">
-  <div class="step"><span class="num">3</span> Génère ton image IA</div>
-  <button id="genBtn" class="btn primary">✨ Générer mon image IA</button>
+  <div class="step"><span class="num">3</span> Retouche ton image</div>
+  <button id="genBtn" class="btn primary">✨ Retoucher ma photo avec l’IA</button>
   <div class="progress" id="genProg"><i></i></div>
   <div class="status" id="genStatus"></div>
   <div id="resultBox" style="display:none;margin-top:10px">
-    <img id="resultImg" class="preview" alt="Image IA">
+    <div class="small" style="margin-bottom:6px">Ton image retouchée (même personne) :</div>
+    <img id="resultImg" class="preview" alt="Image retouchée par IA">
     <div class="row">
-      <button id="regenBtn" class="btn ghost">🔁 Régénérer</button>
+      <button id="regenBtn" class="btn ghost">🔁 Réessayer</button>
       <a id="saveImgBtn" class="btn ghost" download="Nimba_Buzz_image.png">⬇️ Image</a>
     </div>
   </div>
@@ -146,26 +142,19 @@ details summary{cursor:pointer;color:var(--neon);font-weight:700;font-size:13.5p
 </section>
 
 <section class="card guide">
-  <details>
-    <summary>📖 Comment obtenir une vraie vidéo animée (gratuit)</summary>
-    <p>Le Reel original montrait <b>Buzzy</b> (buzzy.now), branché sur Claude et Seedance 2.5 : c’est payant (19 à 214 $/mois). Voici la méthode gratuite équivalente, étape par étape :</p>
-    <ol>
-      <li>Filme-toi 5 à 10 s en vertical, lumière du jour.</li>
-      <li>Ici : capture ton image clé (étape 1), décris la transformation (étape 2), génère l’image IA (étape 3).</li>
-      <li>Pour donner du <b>mouvement</b> à cette image : ouvre <b>zsky.ai</b> (compte gratuit, générations illimitées : clips de 5 s HD avec son) ou <b>vidou.ai</b> (image → vidéo, gratuit, sans compte). Importe l’image téléchargée à l’étape 3 et décris le mouvement, par ex. « il ajuste son costume, la Lamborghini brille, la caméra avance ».</li>
-      <li>Reviens ici, choisis cette vidéo à l’étape 1 et fabrique ton Reel avant / après.</li>
-    </ol>
-    <p>Astuce : dans Claude ou ChatGPT, tu peux aussi ajouter le connecteur gratuit <code>https://zsky.ai/mcp</code> pour générer les clips directement en discutant.</p>
-  </details>
-  <details>
-    <summary>ℹ️ Ce que fait l’app et ses limites (à lire)</summary>
-    <p><b>Mode Rapide</b> : l’image est dessinée par Pollinations (gratuit, sans clé, une image toutes les 45 s environ, petite mention en bas). Elle suit ta description, mais ce n’est pas exactement ton visage.</p>
-    <p><b>Mode Ma photo</b> : ta vraie image est retravaillée par AI Horde (gratuit, sans clé, file d’attente partagée ; 384×704 maximum en usage anonyme, l’app agrandit ensuite dans la vidéo). La ressemblance est meilleure mais peut demander plusieurs minutes.</p>
-    <p>Le vrai Buzzy fait de la vidéo-vers-vidéo (Seedance 2.5) d’un niveau qu’aucun service gratuit ne propose. Ici tu obtiens le maximum gratuit : ton image transformée + un Reel avant / après de 12 s en 1080×1920, sans son (ajoute ta musique dans TikTok, Reels ou le statut WhatsApp). L’export sort en MP4 si ton navigateur le permet, sinon en WebM. Utilise Chrome sur Android pour le meilleur résultat.</p>
+  <details open>
+    <summary>📖 Comment ça marche (et les limites, à lire)</summary>
+    <p><b>Ce que fait l’app :</b> ton image de départ (photo, ou image capturée dans ta vidéo) est envoyée à <b>AI Horde</b>, un réseau d’IA gratuites et ouvert. Le modèle la retravaille : il garde la personne, la pose et le cadrage, et change la tenue, le décor et les objets selon ta description. Tu obtiens ensuite ton Reel avant / après de 12 s en 1080×1920.</p>
+    <p><b>Limites du gratuit :</b> sans clé, l’image sort en 384×704 et attend dans une file partagée (de quelques secondes à plusieurs minutes) ; l’app l’agrandit ensuite pour la vidéo. La ressemblance est bonne mais pas celle d’un studio payant. Pour une image plus grande et prioritaire : crée une clé gratuite sur <b>aihorde.net</b> (Register) et colle-la dans « Réglage avancé ».</p>
+    <p><b>Pour ajouter du mouvement :</b> ouvre <b>zsky.ai</b> (compte gratuit) ou <b>vidou.ai</b> (sans compte), importe l’image téléchargée à l’étape 3, décris le mouvement (« il ajuste son costume, la Lamborghini brille, la caméra avance »), puis reviens utiliser ce clip à l’étape 1.</p>
+    <p>Le vrai Buzzy (Seedance 2.5, 19–214 $/mois) fait de la vidéo-vers-vidéo complète : aucun service gratuit ne le fait. Ici, tout ce qui est fait l’est réellement sur ta propre image, sans invention d’une autre personne.</p>
   </details>
 </section>
 
-<p class="small" style="text-align:center;margin-top:16px">Nimba Buzz · appli locale, tes fichiers restent sur ton téléphone (seuls les textes et l’image choisie partent vers les moteurs IA gratuits).</p>
+<div class="foot">
+  <p class="small">Nimba Buzz · tes fichiers restent sur ton téléphone (seuls le texte et l’image choisie partent vers le moteur IA gratuit).</p>
+  <div class="sig">Idrissdev 2027</div>
+</div>
 
 </div>
 <canvas id="c" style="display:none"></canvas>
@@ -231,11 +220,6 @@ $('timeRange').addEventListener('change',function(){captureFrame();});
 $('captureBtn').addEventListener('click',function(){captureFrame();});
 
 document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){$('promptInput').value=b.getAttribute('data-p');$('promptInput').focus();});});
-document.querySelectorAll('input[name=engine]').forEach(function(r){r.addEventListener('change',function(){
-  document.querySelectorAll('.eng').forEach(function(e){e.classList.remove('sel');});
-  (r.value==='photo'?$('engPhoto'):$('engFast')).classList.add('sel');
-  $('selfWrap').style.display=(r.value==='photo')?'none':'block';
-});});
 $('denoise').addEventListener('input',function(){$('dnVal').textContent=this.value;});
 
 /* ---------- Texte gratuit : traduction / enrichissement du prompt ---------- */
@@ -255,42 +239,14 @@ async function callText(sys,user,maxTok){
   return null;
 }
 function cleanPrompt(t){return String(t).replace(/^(image\s*)?prompt\s*:\s*/i,'').replace(/^["\'`\s>*-]+|["\'`\s]+$/g,'').replace(/\s+/g,' ').slice(0,900);}
-async function buildPrompt(userText,mode){
-  var sys=mode==='photo'
-    ?"Tu es directeur artistique. La demande en francais accompagne une photo de reference (edition img2img). Ecris UNIQUEMENT un prompt d'image en ANGLAIS (une phrase, 55 mots max) decrivant la scene FINALE : la meme personne que sur la photo (meme visage, meme pose, meme cadrage) mais avec la tenue, le decor et les objets de luxe demandes. Photographie realiste, lumiere cinematographique, vertical. Aucune explication."
-    :"Tu es directeur artistique pour des Reels viraux. Transforme la demande en francais en UN SEUL prompt d'image en ANGLAIS (une phrase, 55 mots max) pour une photographie ultra realiste, cadrage vertical, lumiere cinematographique doree. Decris la personne, la tenue, le decor, les objets de luxe et l'ambiance. Aucune explication, aucun guillemet.";
-  var self=$('selfDesc').value.trim();
-  var u='Demande : '+userText;if(mode!=='photo'&&self)u+=' | Description de la personne : '+self;
-  var out=await callText(sys,u,240);
+async function buildPrompt(userText){
+  var sys="Tu es directeur artistique. La demande en francais accompagne une photo de reference (edition img2img). Ecris UNIQUEMENT un prompt d'image en ANGLAIS (une phrase, 55 mots max) decrivant la scene FINALE : la meme personne que sur la photo (meme visage, meme pose, meme cadrage) mais avec la tenue, le decor et les objets de luxe demandes. Photographie realiste, lumiere cinematographique, vertical. Aucune explication.";
+  var out=await callText(sys,'Demande : '+userText,240);
   if(out){var c=cleanPrompt(out);if(c.length>10)return c;}
-  var fb=userText;if(mode!=='photo'&&self)fb+=', '+self;
-  return fb+', photorealistic, cinematic golden hour lighting, luxury lifestyle, ultra detailed, 8k, vertical 9:16 portrait photograph';
+  return userText+', the same person as the reference photo, photorealistic, cinematic golden hour lighting, ultra detailed, vertical portrait photograph';
 }
 
-/* ---------- Moteur 1 : Pollinations (gratuit, sans cle) ---------- */
-async function genPollinations(promptEN){
-  var seed=Math.floor(Math.random()*1000000);
-  var url='https://image.pollinations.ai/prompt/'+encodeURIComponent(promptEN)+'?width=768&height=1344&seed='+seed+'&nologo=true';
-  var r=null;
-  for(var att=0;att<2 && !r;att++){
-    var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},120000);
-    try{r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});}
-    catch(e){r=null;await sleep(2500);}
-    clearTimeout(to);
-  }
-  if(!r)throw new Error('Connexion impossible au moteur gratuit. Verifie internet puis reessaie.');
-  if(!r.ok){
-    if(r.status===429||r.status===402)throw new Error('Le moteur gratuit limite a 1 image toutes les 45 secondes. Patiente une minute puis reessaie.');
-    if(r.status===503)throw new Error('Le moteur gratuit est tres demande la. Reessaie dans quelques secondes.');
-    throw new Error('Le moteur d image gratuit a refuse la demande (HTTP '+r.status+').');
-  }
-  var blob=await r.blob();
-  if(!blob||blob.size<1000)throw new Error('Reponse vide du moteur d image. Reessaie.');
-  S.aiDataURL=await blobToDataURL(blob);
-  setGen('Image generee.',90);
-}
-
-/* ---------- Moteur 2 : AI Horde (gratuit, sans cle, img2img) ---------- */
+/* ---------- Image reelle : AI Horde (gratuit, sans cle, img2img) ---------- */
 function frameToWebpB64(){
   return new Promise(function(res){
     try{
@@ -309,7 +265,9 @@ function frameToWebpB64(){
 async function genHorde(promptEN){
   var b64=await frameToWebpB64();
   var dn=parseFloat($('denoise').value)||0.62;
-  var sizes=[[384,704],[320,576],[256,448]];
+  var keyEl=$('hordeKey');var key=(keyEl&&keyEl.value.trim())||'0000000000';
+  var custom=(key!=='0000000000');
+  var sizes=custom?[[576,1024],[448,832],[384,704],[320,576],[256,448]]:[[384,704],[320,576],[256,448]];
   var id=null,lastErr='';
   for(var i=0;i<sizes.length&&!id;i++){
     var w=sizes[i][0],h=sizes[i][1];
@@ -320,15 +278,15 @@ async function genHorde(promptEN){
       source_image:b64,source_processing:'img2img',n:1,r2:true,shared:false,slow_workers:true};
     var r,j;
     try{
-      r=await fetch('https://aihorde.net/api/v2/generate/async',{method:'POST',headers:{'apikey':'0000000000','Client-Agent':'NimbaBuzzFree:1.0:local','Content-Type':'application/json'},body:JSON.stringify(payload)});
+      r=await fetch('https://aihorde.net/api/v2/generate/async',{method:'POST',headers:{'apikey':key,'Client-Agent':'NimbaBuzzFree:2.0:local','Content-Type':'application/json'},body:JSON.stringify(payload)});
       j=await r.json().catch(function(){return {};});
     }catch(e){throw new Error('Connexion a AI Horde impossible. Verifie internet.');}
     if(r.ok&&j.id){id=j.id;break;}
     lastErr=(j&&j.message)||('HTTP '+r.status);
-    if(/kudos|pixel|size|resolution|too large|max|dimension/i.test(lastErr)){continue;}
+    if(/kudos|pixel|size|resolution|too large|max|dimension|denial/i.test(lastErr)){continue;}
     throw new Error('AI Horde a refuse : '+lastErr);
   }
-  if(!id)throw new Error('AI Horde refuse toutes les tailles ('+lastErr+'). Utilise le mode Rapide.');
+  if(!id)throw new Error('AI Horde refuse toutes les tailles ('+lastErr+'). Reessaie ou utilise une cle gratuite aihorde.net.');
   setGen('Dans la file gratuite AI Horde...',20);
   var t0=Date.now();
   while(true){
@@ -342,7 +300,7 @@ async function genHorde(promptEN){
     var el=Math.round((Date.now()-t0)/1000);
     if(c.processing){setGen('Ton image est en cours de creation... ('+el+' s)',80);}
     else{setGen('File d attente gratuite : position '+pos+' · environ '+wait+' s · '+el+' s ecoulees',Math.min(70,20+el*0.3));}
-    if(Date.now()-t0>25*60*1000)throw new Error('File d attente gratuite trop longue (>25 min). Reessaie plus tard ou passe en mode Rapide.');
+    if(Date.now()-t0>25*60*1000)throw new Error('File d attente gratuite trop longue (>25 min). Reessaie plus tard ou utilise une cle gratuite aihorde.net.');
   }
   var st=await(await fetch('https://aihorde.net/api/v2/generate/status/'+id,{cache:'no-store'})).json();
   var g=st&&st.generations&&st.generations[0];
@@ -354,7 +312,7 @@ async function genHorde(promptEN){
     catch(e2){du=g.img;}
   }
   S.aiDataURL=du;
-  setGen('Image generee ('+(g.model||'IA')+').',90);
+  setGen('Image retouchee ('+(g.model||'IA')+').',90);
 }
 
 /* ---------- Generation ---------- */
@@ -364,27 +322,21 @@ async function generate(){
   if(S.busy)return;
   var txt=$('promptInput').value.trim();
   if(!S.origImg){setGen('Choisis d abord une video ou une photo a l etape 1.',null);$('card1').scrollIntoView({behavior:'smooth'});return;}
-  if(txt.length<5){setGen('Decris la transformation a l etape 2 (au moins quelques mots).',null);$('card2').scrollIntoView({behavior:'smooth'});return;}
+  if(txt.length<5){setGen('Decris ce qui change a l etape 2 (au moins quelques mots).',null);$('card2').scrollIntoView({behavior:'smooth'});return;}
   S.busy=true;$('genBtn').disabled=true;$('regenBtn').disabled=true;
-  var mode=document.querySelector('input[name=engine]:checked').value;
   try{
     setGen('Preparation du prompt...',8);
-    var en=await buildPrompt(txt,mode);
+    var en=await buildPrompt(txt);
     S.promptEN=en;
-    if(mode==='photo'){
-      setGen('Envoi a la file gratuite AI Horde...',15);
-      await genHorde(en);
-    }else{
-      setGen('L IA dessine ta scene... (10 a 40 s)',25);
-      await genPollinations(en);
-    }
+    setGen('Envoi de ta vraie image a AI Horde...',15);
+    await genHorde(en);
     setGen('Chargement du resultat...',95);
     S.aiImg=await loadImg(S.aiDataURL);
     $('resultImg').src=S.aiDataURL;
     $('saveImgBtn').href=S.aiDataURL;
     $('saveImgBtn').download='Nimba_Buzz_image_'+Date.now()+'.png';
     $('resultBox').style.display='block';
-    setGen('Image IA prete ! Regenere si tu veux, ou fabrique ton Reel a l etape 4.',100);
+    setGen('Image retouchee prete ! Reessaie si tu veux, ou fabrique ton Reel a l etape 4.',100);
   }catch(err){setGen('Attention : '+err.message,null);}
   finally{S.busy=false;$('genBtn').disabled=false;$('regenBtn').disabled=false;}
 }
@@ -471,14 +423,14 @@ function drawReel(c,W,H,t,X){
     for(var k=0;k<n;k++){c.fillText(lines[k],W/2,H-150-(n-1-k)*lh);}
     c.shadowBlur=0;c.shadowColor='transparent';
   }
-  c.font='600 28px '+FS;c.textAlign='right';c.textBaseline='alphabetic';c.fillStyle='rgba(255,255,255,.6)';c.fillText('Nimba Buzz \u00b7 gratuit',W-36,H-36);
+  c.font='600 28px '+FS;c.textAlign='right';c.textBaseline='alphabetic';c.fillStyle='rgba(255,255,255,.6)';c.fillText('Nimba Buzz \u00b7 Idrissdev 2027',W-36,H-36);
   c.restore();
 }
 
 $('reelBtn').addEventListener('click',makeReel);
 async function makeReel(){
   if(S.busy)return;
-  if(!S.origImg||!S.aiImg){setReel('Il faut d abord ton image de depart (etape 1) et ton image IA (etape 3).',null);return;}
+  if(!S.origImg||!S.aiImg){setReel('Il faut d abord ton image de depart (etape 1) et ton image retouchee (etape 3).',null);return;}
   if(!window.MediaRecorder){setReel('Ton navigateur ne permet pas l enregistrement video. Ouvre l app dans Chrome sur Android.',null);return;}
   S.busy=true;$('reelBtn').disabled=true;
   $('reelVideo').style.display='none';$('dlLink').style.display='none';$('shareBtn').style.display='none';
