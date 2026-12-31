@@ -271,11 +271,14 @@ async function buildPrompt(userText,mode){
 async function genPollinations(promptEN){
   var seed=Math.floor(Math.random()*1000000);
   var url='https://image.pollinations.ai/prompt/'+encodeURIComponent(promptEN)+'?width=768&height=1344&seed='+seed+'&nologo=true';
-  var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},200000);
-  var r;
-  try{r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});}
-  catch(e){clearTimeout(to);throw new Error('Delai depasse ou connexion impossible. Verifie internet puis reessaie.');}
-  clearTimeout(to);
+  var r=null;
+  for(var att=0;att<2 && !r;att++){
+    var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},120000);
+    try{r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});}
+    catch(e){r=null;await sleep(2500);}
+    clearTimeout(to);
+  }
+  if(!r)throw new Error('Connexion impossible au moteur gratuit. Verifie internet puis reessaie.');
   if(!r.ok){
     if(r.status===429||r.status===402)throw new Error('Le moteur gratuit limite a 1 image toutes les 45 secondes. Patiente une minute puis reessaie.');
     if(r.status===503)throw new Error('Le moteur gratuit est tres demande la. Reessaie dans quelques secondes.');
