@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06090b">
+<title>Nimba Buzz — Studio vidéo IA gratuit</title>
+<style>
+:root{--bg:#06090b;--card:#10161b;--line:#1e2a33;--neon:#b6ff3b;--txt:#eef4ef;--muted:#8fa0a8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 620px at 50% -10%,#16331c 0%,#06090b 55%);background-attachment:fixed;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.35}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 70px}
+header{display:flex;align-items:center;gap:12px;padding:4px 2px 12px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--neon);color:#071007;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px;letter-spacing:-1px;flex:0 0 auto}
+h1{font-size:20px;margin:0;letter-spacing:.3px}
+.sub{font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;background:rgba(182,255,59,.14);color:var(--neon);border:1px solid rgba(182,255,59,.4);padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.hero{background:linear-gradient(140deg,#10231a 0%,#0c1318 60%);border:1px solid #22392b;border-radius:22px;padding:16px;margin-bottom:6px}
+.hero h2{margin:0 0 6px;font-size:19px;line-height:1.25}
+.hero h2 span{color:var(--neon)}
+.hero p{margin:0;font-size:13px;color:#b9c7cd}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:10px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--neon);color:#071007;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex:0 0 auto}
+.drop{display:block;border:1.5px dashed #33506a;border-radius:16px;padding:20px 14px;text-align:center;color:var(--muted);cursor:pointer;font-size:13px}
+.drop b{color:var(--txt);font-size:15px}
+.drop:active{background:#0d161c}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center}
+.btn.primary{background:var(--neon);color:#071007}
+.btn.ghost{background:#18222a;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+textarea,input[type=text]{width:100%;background:#0a1116;border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:12px;font-size:15px;font-family:inherit;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:1px solid var(--neon);border-color:var(--neon)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#16211c;border:1px solid #2b4433;color:#d6ffb0;border-radius:999px;padding:8px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.chip:active{transform:scale(.97)}
+.engine{display:flex;gap:10px;margin-top:12px}
+.eng{flex:1;border:1.5px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;font-size:12px;color:var(--muted);line-height:1.35}
+.eng input{display:none}
+.eng b{display:block;font-size:14px;margin-bottom:4px;color:var(--txt)}
+.eng.sel{border-color:var(--neon);background:rgba(182,255,59,.08);color:#c9d6d2}
+.progress{height:8px;background:#18222a;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ccf4e,#b6ff3b);transition:width .3s}
+.status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;word-break:break-word}
+img.preview,video.preview{width:100%;border-radius:16px;display:block;max-height:440px;object-fit:contain;background:#000}
+.thumb{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#000;display:block}
+.small{font-size:12px;color:var(--muted);line-height:1.45}
+details{margin-top:4px}
+details summary{cursor:pointer;color:var(--neon);font-weight:700;font-size:13.5px;padding:6px 0}
+.guide p{font-size:13px;color:#c8d5da;line-height:1.55;margin:8px 0}
+.guide ol{padding-left:20px;margin:6px 0}
+.guide li{font-size:13px;color:#c8d5da;line-height:1.5;margin-bottom:6px}
+.guide code{background:#0a1116;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12px;color:#d6ffb0}
+.row{display:flex;gap:10px;margin-top:10px}
+.row>*{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">NB</div>
+  <div>
+    <h1>NIMBA BUZZ</h1>
+    <div class="sub">Studio vidéo IA · sans compte · sans clé · sans payer</div>
+  </div>
+  <div class="badge">100 % GRATUIT</div>
+</header>
+
+<div class="hero">
+  <h2>Transforme ta vidéo en <span>vie de rêve</span> — et montre l’avant / après. 🏎️🏡</h2>
+  <p>Le principe du Reel « Buzzy + Claude + Seedance » — revisité ici avec des moteurs IA gratuits. Filme-toi, décris la transformation, l’app fabrique ton Reel vertical.</p>
+</div>
+
+<section class="card" id="card1">
+  <div class="step"><span class="num">1</span> Filme-toi</div>
+  <label class="drop" for="fileInput"><b>📸 Choisir une vidéo ou une photo</b><br><span id="fileHint">Filme-toi 5 à 10 s au téléphone, ou prends une photo. Reste dans le cadre, lumière du jour.</span></label>
+  <input id="fileInput" type="file" accept="image/*,video/*" hidden>
+  <div id="videoArea" style="display:none;margin-top:12px">
+    <video id="videoPreview" class="preview" playsinline muted controls></video>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+      <span class="small" style="white-space:nowrap">Moment clé</span>
+      <input id="timeRange" type="range" min="0" max="1" step="0.05" value="0" style="flex:1;accent-color:#b6ff3b">
+    </div>
+    <button id="captureBtn" class="btn ghost" style="margin-top:10px">📌 Capturer cette image</button>
+  </div>
+  <div id="frameArea" style="display:none;margin-top:12px">
+    <div class="small" style="margin-bottom:6px">Ton image de départ :</div>
+    <img id="frameImg" class="thumb" alt="Image de départ">
+  </div>
+</section>
+
+<section class="card" id="card2">
+  <div class="step"><span class="num">2</span> Décris ta transformation</div>
+  <textarea id="promptInput" rows="4" placeholder="Ex. : Remplace mon hoodie par un costume noir, ajoute une Lamborghini blanche derrière moi et change le jardin en villa de luxe…"></textarea>
+  <div class="chips" id="chips">
+    <button class="chip" type="button" data-p="Remplace mon hoodie par un costume noir, transforme la veste dans mes bras en une jolie fille en robe de soirée, ajoute une Lamborghini blanche et une Ferrari rouge derrière moi, et change le jardin en villa de luxe.">💎 Le reel</button>
+    <button class="chip" type="button" data-p="Mets-moi en chemise blanche ouverte sur le bord de la piscine à débordement d une villa de luxe à Marbella, palmiers, coucher de soleil doré, montre en or.">🏝️ Villa Marbella</button>
+    <button class="chip" type="button" data-p="Mets-moi en costume trois pièces dans un bureau de PDG au sommet d une tour de Dubaï, baies vitrées, skyline au coucher du soleil, montre en or.">🏙️ PDG Dubaï</button>
+    <button class="chip" type="button" data-p="Mets-moi en costume élégant à côté d un jet privé sur le tarmac, hôtesse à la porte, tapis rouge, ciel doré.">✈️ Jet privé</button>
+    <button class="chip" type="button" data-p="Mets-moi en manteau noir élégant devant la tour Eiffel à Paris, une Bentley noire derrière moi, lumières du soir.">🗼 Paris</button>
+  </div>
+  <div id="selfWrap" style="margin-top:10px">
+    <label class="small" for="selfDesc">Te décrire en quelques mots (utile en mode Rapide) :</label>
+    <input id="selfDesc" type="text" placeholder="ex. jeune homme noir, cheveux courts, barbe, t-shirt noir" style="margin-top:6px">
+  </div>
+  <div class="engine">
+    <label class="eng sel" id="engFast"><input type="radio" name="engine" value="fast" checked><b>⚡ Rapide</b>Recrée la scène à partir de ton texte. 15–40 s. Visage approximatif.</label>
+    <label class="eng" id="engPhoto"><input type="radio" name="engine" value="photo"><b>🧬 Ma photo</b>Retouche ta vraie image. Gratuit, file d’attente 1–20 min, 384×704.</label>
+  </div>
+  <details>
+    <summary>Réglage du mode « Ma photo »</summary>
+    <label class="small">Fidélité à ta photo : <b id="dnVal">0.62</b></label>
+    <input id="denoise" type="range" min="0.45" max="0.8" step="0.01" value="0.62" style="width:100%;accent-color:#b6ff3b">
+    <div class="small">Plus bas = garde plus ton image d’origine. Plus haut = transforme plus fort.</div>
+  </details>
+</section>
+
+<section class="card" id="card3">
+  <div class="step"><span class="num">3</span> Génère ton image IA</div>
+  <button id="genBtn" class="btn primary">✨ Générer mon image IA</button>
+  <div class="progress" id="genProg"><i></i></div>
+  <div class="status" id="genStatus"></div>
+  <div id="resultBox" style="display:none;margin-top:10px">
+    <img id="resultImg" class="preview" alt="Image IA">
+    <div class="row">
+      <button id="regenBtn" class="btn ghost">🔁 Régénérer</button>
+      <a id="saveImgBtn" class="btn ghost" download="Nimba_Buzz_image.png">⬇️ Image</a>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="card4">
+  <div class="step"><span class="num">4</span> Fabrique ton Reel avant / après</div>
+  <input id="captionInput" type="text" maxlength="70" placeholder="Texte en bas (optionnel) — ex. « Ma vie selon l’IA 😂 »">
+  <button id="reelBtn" class="btn primary" style="margin-top:10px">🎬 Fabriquer mon Reel · 12 s · 1080×1920</button>
+  <div class="progress" id="reelProg"><i></i></div>
+  <div class="status" id="reelStatus"></div>
+  <video id="reelVideo" class="preview" controls playsinline style="display:none;margin-top:10px"></video>
+  <div class="row">
+    <a id="dlLink" class="btn primary" style="display:none" download>⬇️ Télécharger</a>
+    <button id="shareBtn" class="btn ghost" style="display:none">📤 Partager</button>
+  </div>
+  <div class="small" id="reelInfo" style="margin-top:8px"></div>
+</section>
+
+<section class="card guide">
+  <details>
+    <summary>📖 Comment obtenir une vraie vidéo animée (gratuit)</summary>
+    <p>Le Reel original montrait <b>Buzzy</b> (buzzy.now), branché sur Claude et Seedance 2.5 : c’est payant (19 à 214 $/mois). Voici la méthode gratuite équivalente, étape par étape :</p>
+    <ol>
+      <li>Filme-toi 5 à 10 s en vertical, lumière du jour.</li>
+      <li>Ici : capture ton image clé (étape 1), décris la transformation (étape 2), génère l’image IA (étape 3).</li>
+      <li>Pour donner du <b>mouvement</b> à cette image : ouvre <b>zsky.ai</b> (compte gratuit, générations illimitées : clips de 5 s HD avec son) ou <b>vidou.ai</b> (image → vidéo, gratuit, sans compte). Importe l’image téléchargée à l’étape 3 et décris le mouvement, par ex. « il ajuste son costume, la Lamborghini brille, la caméra avance ».</li>
+      <li>Reviens ici, choisis cette vidéo à l’étape 1 et fabrique ton Reel avant / après.</li>
+    </ol>
+    <p>Astuce : dans Claude ou ChatGPT, tu peux aussi ajouter le connecteur gratuit <code>https://zsky.ai/mcp</code> pour générer les clips directement en discutant.</p>
+  </details>
+  <details>
+    <summary>ℹ️ Ce que fait l’app et ses limites (à lire)</summary>
+    <p><b>Mode Rapide</b> : l’image est dessinée par Pollinations (gratuit, sans clé, une image toutes les 45 s environ, petite mention en bas). Elle suit ta description, mais ce n’est pas exactement ton visage.</p>
+    <p><b>Mode Ma photo</b> : ta vraie image est retravaillée par AI Horde (gratuit, sans clé, file d’attente partagée ; 384×704 maximum en usage anonyme, l’app agrandit ensuite dans la vidéo). La ressemblance est meilleure mais peut demander plusieurs minutes.</p>
+    <p>Le vrai Buzzy fait de la vidéo-vers-vidéo (Seedance 2.5) d’un niveau qu’aucun service gratuit ne propose. Ici tu obtiens le maximum gratuit : ton image transformée + un Reel avant / après de 12 s en 1080×1920, sans son (ajoute ta musique dans TikTok, Reels ou le statut WhatsApp). L’export sort en MP4 si ton navigateur le permet, sinon en WebM. Utilise Chrome sur Android pour le meilleur résultat.</p>
+  </details>
+</section>
+
+<p class="small" style="text-align:center;margin-top:16px">Nimba Buzz · appli locale, tes fichiers restent sur ton téléphone (seuls les textes et l’image choisie partent vers les moteurs IA gratuits).</p>
+
+</div>
+<canvas id="c" style="display:none"></canvas>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var v=$('videoPreview');
+var tmp=document.createElement('canvas');
+var S={sourceType:null,captureTime:1,frameDataURL:null,origImg:null,aiDataURL:null,aiImg:null,promptEN:'',busy:false,videoURL:null};
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function loadImg(src){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im);};im.onerror=function(){rej(new Error('Image illisible'));};im.src=src;});}
+function blobToDataURL(b){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(fr.result);};fr.onerror=rej;fr.readAsDataURL(b);});}
+function setGen(msg,pct){$('genStatus').textContent=msg||'';var g=$('genProg');if(pct==null){g.style.display='none';}else{g.style.display='block';g.firstElementChild.style.width=pct+'%';}}
+function setReel(msg,pct){$('reelStatus').textContent=msg||'';var g=$('reelProg');if(pct==null){g.style.display='none';}else{g.style.display='block';g.firstElementChild.style.width=pct+'%';}}
+
+function kindOf(f){var t=f.type||'';if(t.indexOf('video')===0)return 'video';if(t.indexOf('image')===0)return 'image';var n=(f.name||'').toLowerCase();if(/\.(mp4|mov|webm|m4v|3gp|mkv)$/.test(n))return 'video';if(/\.(jpg|jpeg|png|webp|gif|bmp)$/.test(n))return 'image';return '';}
+function seekTo(vid,t){return new Promise(function(res){var done=false;function h(){if(done)return;done=true;vid.removeEventListener('seeked',h);res();}vid.addEventListener('seeked',h);try{vid.currentTime=t;}catch(e){h();}setTimeout(h,1600);});}
+
+function normalizeToFrame(src,w0,h0){
+  var maxLong=1024;var sc=Math.min(1,maxLong/Math.max(w0,h0));
+  var cw=Math.max(2,Math.round(w0*sc)),ch=Math.max(2,Math.round(h0*sc));
+  tmp.width=cw;tmp.height=ch;tmp.getContext('2d').drawImage(src,0,0,cw,ch);
+  S.frameDataURL=tmp.toDataURL('image/jpeg',0.9);
+  $('frameImg').src=S.frameDataURL;$('frameArea').style.display='block';
+  return loadImg(S.frameDataURL).then(function(im){S.origImg=im;});
+}
+async function captureFrame(){
+  var w0=v.videoWidth||720,h0=v.videoHeight||1280;
+  tmp.width=w0;tmp.height=h0;tmp.getContext('2d').drawImage(v,0,0,w0,h0);
+  var du=tmp.toDataURL('image/jpeg',0.92);var im=await loadImg(du);
+  S.captureTime=v.currentTime||0;
+  await normalizeToFrame(im,im.width,im.height);
+}
+
+$('fileInput').addEventListener('change',async function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  S.aiImg=null;S.aiDataURL=null;$('resultBox').style.display='none';
+  var k=kindOf(f);
+  try{
+    if(k==='video'){
+      S.sourceType='video';S.frameDataURL=null;S.origImg=null;
+      $('frameArea').style.display='none';$('videoArea').style.display='block';
+      if(S.videoURL)URL.revokeObjectURL(S.videoURL);
+      S.videoURL=URL.createObjectURL(f);
+      v.src=S.videoURL;v.load();
+      await new Promise(function(res){var done=false;function h(){if(done)return;done=true;v.removeEventListener('loadeddata',h);res();}v.addEventListener('loadeddata',h);setTimeout(h,5000);});
+      var d=(isFinite(v.duration)&&v.duration>0)?v.duration:5;
+      var tr=$('timeRange');tr.max=Math.max(0.1,d-0.1);tr.step=0.05;tr.value=Math.min(1,d*0.25);
+      await seekTo(v,parseFloat(tr.value));
+      await captureFrame();
+    }else if(k==='image'){
+      S.sourceType='image';$('videoArea').style.display='none';
+      var du=await blobToDataURL(f);var im=await loadImg(du);
+      await normalizeToFrame(im,im.width,im.height);
+    }else{alert('Choisis une vidéo ou une photo.');}
+  }catch(err){alert('Impossible de lire ce fichier : '+err.message);}
+});
+
+$('timeRange').addEventListener('input',function(){try{v.currentTime=parseFloat(this.value);}catch(e){}});
+$('timeRange').addEventListener('change',function(){captureFrame();});
+$('captureBtn').addEventListener('click',function(){captureFrame();});
+
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){$('promptInput').value=b.getAttribute('data-p');$('promptInput').focus();});});
+document.querySelectorAll('input[name=engine]').forEach(function(r){r.addEventListener('change',function(){
+  document.querySelectorAll('.eng').forEach(function(e){e.classList.remove('sel');});
+  (r.value==='photo'?$('engPhoto'):$('engFast')).classList.add('sel');
+  $('selfWrap').style.display=(r.value==='photo')?'none':'block';
+});});
+$('denoise').addEventListener('input',function(){$('dnVal').textContent=this.value;});
+
+/* ---------- Texte gratuit : traduction / enrichissement du prompt ---------- */
+async function callText(sys,user,maxTok){
+  var eps=[{url:'https://api.apisfreellm.com/v1/chat/completions',model:'free-ai'},{url:'https://flm.stonech.at/v1/chat/completions',model:'auto'}];
+  for(var i=0;i<eps.length;i++){
+    var ep=eps[i];var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},25000);
+    try{
+      var r=await fetch(ep.url,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:ctrl.signal,body:JSON.stringify({model:ep.model,messages:[{role:'system',content:sys},{role:'user',content:user}],temperature:0.4,max_tokens:maxTok||240})});
+      clearTimeout(to);
+      if(!r.ok)continue;
+      var j=await r.json();
+      var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+      if(t&&t.trim())return t.trim();
+    }catch(e){clearTimeout(to);}
+  }
+  return null;
+}
+function cleanPrompt(t){return String(t).replace(/^(image\s*)?prompt\s*:\s*/i,'').replace(/^["\'`\s>*-]+|["\'`\s]+$/g,'').replace(/\s+/g,' ').slice(0,900);}
+async function buildPrompt(userText,mode){
+  var sys=mode==='photo'
+    ?"Tu es directeur artistique. La demande en francais accompagne une photo de reference (edition img2img). Ecris UNIQUEMENT un prompt d'image en ANGLAIS (une phrase, 55 mots max) decrivant la scene FINALE : la meme personne que sur la photo (meme visage, meme pose, meme cadrage) mais avec la tenue, le decor et les objets de luxe demandes. Photographie realiste, lumiere cinematographique, vertical. Aucune explication."
+    :"Tu es directeur artistique pour des Reels viraux. Transforme la demande en francais en UN SEUL prompt d'image en ANGLAIS (une phrase, 55 mots max) pour une photographie ultra realiste, cadrage vertical, lumiere cinematographique doree. Decris la personne, la tenue, le decor, les objets de luxe et l'ambiance. Aucune explication, aucun guillemet.";
+  var self=$('selfDesc').value.trim();
+  var u='Demande : '+userText;if(mode!=='photo'&&self)u+=' | Description de la personne : '+self;
+  var out=await callText(sys,u,240);
+  if(out){var c=cleanPrompt(out);if(c.length>10)return c;}
+  var fb=userText;if(mode!=='photo'&&self)fb+=', '+self;
+  return fb+', photorealistic, cinematic golden hour lighting, luxury lifestyle, ultra detailed, 8k, vertical 9:16 portrait photograph';
+}
+
+/* ---------- Moteur 1 : Pollinations (gratuit, sans cle) ---------- */
+async function genPollinations(promptEN){
+  var seed=Math.floor(Math.random()*1000000);
+  var url='https://image.pollinations.ai/prompt/'+encodeURIComponent(promptEN)+'?width=768&height=1344&seed='+seed+'&nologo=true';
+  var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},200000);
+  var r;
+  try{r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});}
+  catch(e){clearTimeout(to);throw new Error('Delai depasse ou connexion impossible. Verifie internet puis reessaie.');}
+  clearTimeout(to);
+  if(!r.ok){
+    if(r.status===429||r.status===402)throw new Error('Le moteur gratuit limite a 1 image toutes les 45 secondes. Patiente une minute puis reessaie.');
+    if(r.status===503)throw new Error('Le moteur gratuit est tres demande la. Reessaie dans quelques secondes.');
+    throw new Error('Le moteur d image gratuit a refuse la demande (HTTP '+r.status+').');
+  }
+  var blob=await r.blob();
+  if(!blob||blob.size<1000)throw new Error('Reponse vide du moteur d image. Reessaie.');
+  S.aiDataURL=await blobToDataURL(blob);
+  setGen('Image generee.',90);
+}
+
+/* ---------- Moteur 2 : AI Horde (gratuit, sans cle, img2img) ---------- */
+function frameToWebpB64(){
+  return new Promise(function(res){
+    try{
+      tmp.width=S.origImg.width;tmp.height=S.origImg.height;
+      tmp.getContext('2d').drawImage(S.origImg,0,0);
+      tmp.toBlob(function(b){
+        if(!b){res(S.frameDataURL.split(',')[1]);return;}
+        var fr=new FileReader();
+        fr.onload=function(){var s=String(fr.result);res(s.slice(s.indexOf(',')+1));};
+        fr.onerror=function(){res(S.frameDataURL.split(',')[1]);};
+        fr.readAsDataURL(b);
+      },'image/webp',0.9);
+    }catch(e){res(S.frameDataURL.split(',')[1]);}
+  });
+}
+async function genHorde(promptEN){
+  var b64=await frameToWebpB64();
+  var dn=parseFloat($('denoise').value)||0.62;
+  var sizes=[[384,704],[320,576],[256,448]];
+  var id=null,lastErr='';
+  for(var i=0;i<sizes.length&&!id;i++){
+    var w=sizes[i][0],h=sizes[i][1];
+    var payload={prompt:promptEN+', the same person as the reference photo, photorealistic, cinematic lighting, ultra detailed',
+      negative_prompt:'blurry, low quality, deformed, extra fingers, extra limbs, watermark, text, logo, cartoon',
+      params:{width:w,height:h,steps:22,cfg_scale:5.5,sampler_name:'k_euler',karras:true,denoising_strength:dn,clip_skip:2},
+      models:['Juggernaut XL','AlbedoBase XL (SDXL)','Realistic Vision','AbsoluteReality','ICBINP - I Can\'t Believe It\'s Not Photography','Deliberate'],
+      source_image:b64,source_processing:'img2img',n:1,r2:true,shared:false,slow_workers:true};
+    var r,j;
+    try{
+      r=await fetch('https://aihorde.net/api/v2/generate/async',{method:'POST',headers:{'apikey':'0000000000','Client-Agent':'NimbaBuzzFree:1.0:local','Content-Type':'application/json'},body:JSON.stringify(payload)});
+      j=await r.json().catch(function(){return {};});
+    }catch(e){throw new Error('Connexion a AI Horde impossible. Verifie internet.');}
+    if(r.ok&&j.id){id=j.id;break;}
+    lastErr=(j&&j.message)||('HTTP '+r.status);
+    if(/kudos|pixel|size|resolution|too large|max|dimension/i.test(lastErr)){continue;}
+    throw new Error('AI Horde a refuse : '+lastErr);
+  }
+  if(!id)throw new Error('AI Horde refuse toutes les tailles ('+lastErr+'). Utilise le mode Rapide.');
+  setGen('Dans la file gratuite AI Horde...',20);
+  var t0=Date.now();
+  while(true){
+    await sleep(4000);
+    var c=null;
+    try{c=await(await fetch('https://aihorde.net/api/v2/generate/check/'+id,{cache:'no-store'})).json();}catch(e){}
+    if(!c){setGen('File d attente... (connexion instable, on reessaie)',25);continue;}
+    if(c.finished)break;
+    var pos=(c.queue_position!=null)?c.queue_position:0;
+    var wait=(c.wait_time!=null)?Math.round(c.wait_time):0;
+    var el=Math.round((Date.now()-t0)/1000);
+    if(c.processing){setGen('Ton image est en cours de creation... ('+el+' s)',80);}
+    else{setGen('File d attente gratuite : position '+pos+' · environ '+wait+' s · '+el+' s ecoulees',Math.min(70,20+el*0.3));}
+    if(Date.now()-t0>25*60*1000)throw new Error('File d attente gratuite trop longue (>25 min). Reessaie plus tard ou passe en mode Rapide.');
+  }
+  var st=await(await fetch('https://aihorde.net/api/v2/generate/status/'+id,{cache:'no-store'})).json();
+  var g=st&&st.generations&&st.generations[0];
+  if(!g||!g.img)throw new Error('AI Horde n a pas renvoye d image.');
+  var du=null;
+  try{var rimg=await fetch(g.img,{cache:'no-store'});var bb=await rimg.blob();du=await blobToDataURL(bb);}
+  catch(e){
+    try{var prox='https://images.weserv.nl/?url='+encodeURIComponent(g.img.replace(/^https?:\/\//,''));var r2=await fetch(prox);var b2=await r2.blob();du=await blobToDataURL(b2);}
+    catch(e2){du=g.img;}
+  }
+  S.aiDataURL=du;
+  setGen('Image generee ('+(g.model||'IA')+').',90);
+}
+
+/* ---------- Generation ---------- */
+$('genBtn').addEventListener('click',generate);
+$('regenBtn').addEventListener('click',generate);
+async function generate(){
+  if(S.busy)return;
+  var txt=$('promptInput').value.trim();
+  if(!S.origImg){setGen('Choisis d abord une video ou une photo a l etape 1.',null);$('card1').scrollIntoView({behavior:'smooth'});return;}
+  if(txt.length<5){setGen('Decris la transformation a l etape 2 (au moins quelques mots).',null);$('card2').scrollIntoView({behavior:'smooth'});return;}
+  S.busy=true;$('genBtn').disabled=true;$('regenBtn').disabled=true;
+  var mode=document.querySelector('input[name=engine]:checked').value;
+  try{
+    setGen('Preparation du prompt...',8);
+    var en=await buildPrompt(txt,mode);
+    S.promptEN=en;
+    if(mode==='photo'){
+      setGen('Envoi a la file gratuite AI Horde...',15);
+      await genHorde(en);
+    }else{
+      setGen('L IA dessine ta scene... (10 a 40 s)',25);
+      await genPollinations(en);
+    }
+    setGen('Chargement du resultat...',95);
+    S.aiImg=await loadImg(S.aiDataURL);
+    $('resultImg').src=S.aiDataURL;
+    $('saveImgBtn').href=S.aiDataURL;
+    $('saveImgBtn').download='Nimba_Buzz_image_'+Date.now()+'.png';
+    $('resultBox').style.display='block';
+    setGen('Image IA prete ! Regenere si tu veux, ou fabrique ton Reel a l etape 4.',100);
+  }catch(err){setGen('Attention : '+err.message,null);}
+  finally{S.busy=false;$('genBtn').disabled=false;$('regenBtn').disabled=false;}
+}
+
+/* ---------- Composition du Reel ---------- */
+function pickMime(){
+  var list=['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  for(var i=0;i<list.length;i++){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(list[i]))return list[i];}catch(e){}}
+  return '';
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function coverImg(c,im,W,H,zoom,dx,dy){if(!im)return;var s=Math.max(W/im.width,H/im.height)*zoom;var dw=im.width*s,dh=im.height*s;c.drawImage(im,(W-dw)/2+(dx||0),(H-dh)/2+(dy||0),dw,dh);}
+function coverVideo(c,vid,W,H,zoom){if(!vid||vid.readyState<2)return;var vw=vid.videoWidth,vh=vid.videoHeight;if(!vw||!vh)return;var s=Math.max(W/vw,H/vh)*zoom;var dw=vw*s,dh=vh*s;c.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);}
+function pill(c,text,x,y,bg,fg,align,size){
+  size=size||32;
+  c.font='800 '+size+'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  var tw=c.measureText(text).width;var w=tw+46,h=size+30;var px=(align==='right')?x-w:x;
+  rr(c,px,y,w,h,h/2);c.fillStyle=bg;c.fill();
+  c.fillStyle=fg;c.textAlign='left';c.textBaseline='middle';c.fillText(text,px+23,y+h/2+2);
+}
+function wrapLines(c,text,maxW){
+  var words=text.split(/\s+/);var lines=[];var cur='';
+  for(var i=0;i<words.length;i++){var test=cur?cur+' '+words[i]:words[i];if(c.measureText(test).width>maxW&&cur){lines.push(cur);cur=words[i];}else{cur=test;}}
+  if(cur)lines.push(cur);return lines;
+}
+function makeSparkles(n){var a=[];for(var i=0;i<n;i++){a.push({x:Math.random(),y:Math.random(),r:2+Math.random()*7,ph:Math.random()*6.28,sp:0.4+Math.random()*1.2,vy:0.02+Math.random()*0.05});}return a;}
+
+function drawReel(c,W,H,t,X){
+  var FS='system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  var T1=X.T1,T2=X.T2,T3=X.T3,T4=X.T4,DUR=X.DUR;
+  c.save();
+  c.fillStyle='#000';c.fillRect(0,0,W,H);
+  if(t<T1){
+    if(X.video){coverVideo(c,X.video,W,H,1.0);}else{coverImg(c,X.orig,W,H,1.0+0.06*(t/T1),0,0);}
+    pill(c,'ORIGINALE',44,58,'rgba(255,255,255,.94)','#0a0a0a','left',32);
+    pill(c,'NIMBA BUZZ',W-44,58,'#B6FF3B','#071007','right',32);
+  }else if(t<T2){
+    var p=(t-T1)/(T2-T1);var e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    coverImg(c,X.orig,W,H,1.07,0,0);
+    c.save();c.beginPath();c.rect(0,0,W*e,H);c.clip();coverImg(c,X.ai,W,H,1.06,0,0);c.restore();
+    var x=W*e;c.fillStyle='#B6FF3B';c.shadowColor='#B6FF3B';c.shadowBlur=46;c.fillRect(x-4,0,9,H);c.shadowBlur=0;c.shadowColor='transparent';
+    pill(c,'ORIGINALE',44,58,'rgba(255,255,255,.94)','#0a0a0a','left',32);
+    pill(c,'NIMBA BUZZ',W-44,58,'#B6FF3B','#071007','right',32);
+  }else if(t<T3){
+    var q=(t-T2)/(T3-T2);var eo=1-Math.pow(1-q,3);
+    coverImg(c,X.ai,W,H,1.06+0.16*eo,-34+68*q,0);
+    c.save();
+    for(var i=0;i<X.sparks.length;i++){var s=X.sparks[i];var yy=((s.y-t*s.vy)%1+1)%1;var a=0.22+0.5*Math.abs(Math.sin(t*s.sp+s.ph));c.globalAlpha=a;c.fillStyle='#FFE7A6';c.beginPath();c.arc(s.x*W,yy*H,s.r,0,6.2832);c.fill();}
+    c.restore();
+    if(q<0.09){c.fillStyle='rgba(255,255,255,'+(0.6*(1-q/0.09)).toFixed(3)+')';c.fillRect(0,0,W,H);}
+    pill(c,'APRES \u2728',44,58,'#B6FF3B','#071007','left',32);
+    pill(c,'NIMBA BUZZ',W-44,58,'rgba(255,255,255,.94)','#0a0a0a','right',32);
+  }else{
+    var r=(t-T3)/(T4-T3);if(r>1)r=1;
+    var sx=W*(0.5+0.34*Math.sin(r*Math.PI*2.4));
+    coverImg(c,X.ai,W,H,1.05,0,0);
+    c.save();c.beginPath();c.rect(0,0,sx,H);c.clip();coverImg(c,X.orig,W,H,1.05,0,0);c.restore();
+    c.fillStyle='#B6FF3B';c.fillRect(sx-3,0,7,H);
+    var cy=H*0.5;
+    c.beginPath();c.arc(sx,cy,58,0,6.2832);c.fillStyle='#B6FF3B';c.fill();
+    c.fillStyle='#071007';c.font='800 46px '+FS;c.textAlign='center';c.textBaseline='middle';c.fillText('\u2194',sx,cy+3);
+    pill(c,'ORIGINALE',44,58,'rgba(255,255,255,.94)','#0a0a0a','left',32);
+    pill(c,'NIMBA BUZZ',W-44,58,'#B6FF3B','#071007','right',32);
+    if(t>T4){
+      var al=Math.min(1,(t-T4)/(DUR-T4-0.15));
+      c.fillStyle='rgba(5,8,10,'+al.toFixed(3)+')';c.fillRect(0,0,W,H);
+      if(al>0.4){
+        var aa=Math.min(1,(al-0.4)/0.3);
+        c.globalAlpha=aa;
+        c.fillStyle='#B6FF3B';c.textAlign='center';c.textBaseline='middle';c.font='900 128px '+FS;c.fillText('NIMBA BUZZ',W/2,H/2-40);
+        c.fillStyle='#FFFFFF';c.font='700 50px '+FS;c.fillText('Fais ton Reel, gratuitement \u2726',W/2,H/2+92);
+        c.globalAlpha=1;
+      }
+    }
+  }
+  if(X.caption&&t<T4){
+    c.font='800 58px '+FS;
+    var lines=wrapLines(c,X.caption,W-150);if(lines.length>3)lines=lines.slice(0,3);
+    var lh=76;var n=lines.length;
+    var g=c.createLinearGradient(0,H-480,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.72)');
+    c.fillStyle=g;c.fillRect(0,H-480,W,480);
+    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+    c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=18;
+    for(var k=0;k<n;k++){c.fillText(lines[k],W/2,H-150-(n-1-k)*lh);}
+    c.shadowBlur=0;c.shadowColor='transparent';
+  }
+  c.font='600 28px '+FS;c.textAlign='right';c.textBaseline='alphabetic';c.fillStyle='rgba(255,255,255,.6)';c.fillText('Nimba Buzz \u00b7 gratuit',W-36,H-36);
+  c.restore();
+}
+
+$('reelBtn').addEventListener('click',makeReel);
+async function makeReel(){
+  if(S.busy)return;
+  if(!S.origImg||!S.aiImg){setReel('Il faut d abord ton image de depart (etape 1) et ton image IA (etape 3).',null);return;}
+  if(!window.MediaRecorder){setReel('Ton navigateur ne permet pas l enregistrement video. Ouvre l app dans Chrome sur Android.',null);return;}
+  S.busy=true;$('reelBtn').disabled=true;
+  $('reelVideo').style.display='none';$('dlLink').style.display='none';$('shareBtn').style.display='none';
+  var W=1080,H=1920,FPS=30,DUR=12.0,T1=2.6,T2=3.1,T3=8.0,T4=11.3;
+  var cv=$('c');cv.width=W;cv.height=H;var ctx=cv.getContext('2d');
+  var mime=pickMime();var rec,stream;
+  try{stream=cv.captureStream(FPS);rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:9000000}:{videoBitsPerSecond:9000000});}
+  catch(e){setReel('Impossible de demarrer l enregistrement : '+e.message,null);S.busy=false;$('reelBtn').disabled=false;return;}
+  var chunks=[];rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data);};
+  var stopped=new Promise(function(res){rec.onstop=res;});
+  rec.start(120);
+  var caption=$('captionInput').value.trim();
+  var sparks=makeSparkles(70);
+  if(S.sourceType==='video'){try{v.pause();await seekTo(v,S.captureTime);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+  setReel('Enregistrement du Reel... 0 %',5);
+  var t0=null,lastPct=-1;
+  await new Promise(function(resolve){
+    function tick(now){
+      if(t0===null)t0=now;
+      var t=(now-t0)/1000;
+      drawReel(ctx,W,H,t,{ai:S.aiImg,orig:S.origImg,video:(S.sourceType==='video'?v:null),caption:caption,sparks:sparks,T1:T1,T2:T2,T3:T3,T4:T4,DUR:DUR});
+      var pct=Math.min(100,Math.round(t/DUR*100));
+      if(pct!==lastPct){lastPct=pct;if(pct%5===0)setReel('Enregistrement du Reel... '+pct+' %',pct);}
+      if(t>=DUR){resolve();return;}
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+  try{v.pause();}catch(e){}
+  try{rec.stop();}catch(e){}
+  await stopped;
+  try{stream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}
+  var type=(rec.mimeType||mime||'video/webm').split(';')[0];
+  var blob=new Blob(chunks,{type:type});
+  if(!blob.size){setReel('L enregistrement a echoue (fichier vide). Reessaie.',null);S.busy=false;$('reelBtn').disabled=false;return;}
+  var ext=type.indexOf('mp4')>=0?'mp4':'webm';
+  var url=URL.createObjectURL(blob);
+  var rv=$('reelVideo');rv.src=url;rv.style.display='block';
+  var dl=$('dlLink');dl.href=url;dl.download='Nimba_Buzz_Reel_'+Date.now()+'.'+ext;dl.style.display='flex';
+  var sb=$('shareBtn');sb.style.display='inline-flex';
+  sb.onclick=async function(){
+    try{
+      var file=new File([blob],dl.download,{type:type});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mon Reel Nimba Buzz'});}
+      else{alert('Le partage direct n est pas disponible ici : telecharge la video puis envoie-la depuis ta galerie.');}
+    }catch(e){}
+  };
+  $('reelInfo').textContent='Reel pret : '+ext.toUpperCase()+' · 1080x1920 · 30 i/s · 12 s · sans son (ajoute ta musique dans TikTok / Reels / Statut WhatsApp).';
+  setReel('Termine ! Regarde et telecharge ci-dessous.',100);
+  S.busy=false;$('reelBtn').disabled=false;
+}
+})();
+</script>
+</body>
+</html>
